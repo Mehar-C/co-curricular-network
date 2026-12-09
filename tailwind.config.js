@@ -15,22 +15,22 @@ export default {
         badge: 'rgb(var(--badge-bg) / <alpha-value>)',
         badgeText: 'rgb(var(--badge-text) / <alpha-value>)',
 
-        // Signature Accent Pop (Option 1: Vermilion Coral)
+        // Signature Button Accent (Coral)
         coral: {
-          DEFAULT: '#F25F5C',
-          light: '#F67B79',
-          dark: '#D94845',
+          DEFAULT: '#F25F73',
+          light: '#F67D8E',
+          dark: '#D9465B',
         },
 
-        // Legacy compat tokens mapped cleanly
+        // Brand Pastel Navy & Highlight Teal
         navy: {
-          DEFAULT: '#141618',
-          light: '#22252A',
+          DEFAULT: '#0B2545',
+          light: '#10304F',
         },
         teal: {
-          DEFAULT: '#F25F5C',
-          light: '#F67B79',
-          dark: '#D94845',
+          DEFAULT: 'rgb(var(--teal) / <alpha-value>)',
+          light: '#24C8B8',
+          dark: '#12A99A',
         },
       },
       fontFamily: {

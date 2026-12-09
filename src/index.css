@@ -4,27 +4,29 @@
 
 @layer base {
   :root {
-    /* Option 1: Editorial Paper & Vermilion (Light) */
-    --cream: 251 249 245;    /* #FBF9F5 Warm Book Paper */
-    --surface: 255 255 255;  /* #FFFFFF Crisp Surface */
-    --line: 229 225 215;     /* #E5E1D7 Warm Hairline Rules */
-    --ink: 20 22 24;         /* #141618 Deep Carbon Ink */
-    --body: 78 82 88;        /* #4E5258 Neutral Graphite */
-    --muted: 130 135 144;    /* #828790 Slate Mono */
-    --badge-bg: 242 239 232; /* #F2EFE8 */
-    --badge-text: 42 45 50;  /* #2A2D32 */
+    /* CCN Brand (Light Mode) */
+    --cream: 250 248 252;    /* #FAF8FC Background */
+    --surface: 255 255 255;  /* #FFFFFF Cards */
+    --line: 228 230 236;     /* #E4E6EC Hairline Rules */
+    --ink: 11 37 69;         /* #0B2545 Text */
+    --body: 58 78 105;       /* #3A4E69 Body Copy */
+    --muted: 107 126 151;    /* #6B7E97 Muted Mono */
+    --teal: 18 169 154;      /* #12A99A Highlight */
+    --badge-bg: 253 239 207; /* #FDEFCF Tags */
+    --badge-text: 11 37 69;  /* #0B2545 Tag Text */
   }
 
   .dark {
-    /* Option 1: Editorial Paper & Vermilion (Dark / Warm Obsidian) */
-    --cream: 15 16 18;       /* #0F1012 Deep Charcoal Paper */
-    --surface: 23 25 28;     /* #17191C Surface Card */
-    --line: 39 42 47;        /* #272A2F Crisp Divider */
-    --ink: 237 234 228;      /* #EDEAE4 Soft Bone Ink */
-    --body: 158 163 172;     /* #9EA3AC Warm Ash Body */
-    --muted: 107 113 123;    /* #6B717B Muted Mono */
-    --badge-bg: 34 37 42;    /* #22252A */
-    --badge-text: 229 225 216; /* #E5E1D8 */
+    /* CCN Brand (Dark Mode) */
+    --cream: 11 37 69;       /* #0B2545 Background */
+    --surface: 16 48 79;     /* #10304F Cards */
+    --line: 29 66 104;       /* #1D4268 Crisp Divider */
+    --ink: 238 243 248;      /* #EEF3F8 Text */
+    --body: 180 197 216;     /* #B4C5D8 Body Copy */
+    --muted: 124 149 178;    /* #7C95B2 Muted Mono */
+    --teal: 36 200 184;      /* #24C8B8 Highlight */
+    --badge-bg: 246 185 59;  /* #F6B93B Tags */
+    --badge-text: 11 37 69;  /* #0B2545 Tag Text */
   }
 
   html {
@@ -74,8 +76,8 @@
   background: conic-gradient(
     from 0deg,
     transparent 0 320deg,
-    #F25F5C 340deg,
-    #141618 360deg
+    #F25F73 340deg,
+    #0B2545 360deg
   );
   animation: border-trail-spin 3.5s linear infinite;
 }
@@ -84,8 +86,8 @@
   background: conic-gradient(
     from 0deg,
     transparent 0 320deg,
-    #F25F5C 340deg,
-    #EDEAE4 360deg
+    #F25F73 340deg,
+    #EEF3F8 360deg
   );
 }
 

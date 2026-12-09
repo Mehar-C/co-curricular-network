@@ -45,7 +45,7 @@ export function Logo({
       {showWordmark && (
         <span className="flex flex-col leading-none">
           <span className={`font-heading text-lg font-bold tracking-tight ${wordColor}`}>
-            Co-Curricular <span className="text-coral">Network</span>
+            Co-Curricular <span className="text-teal">Network</span>
           </span>
           {tagline && (
             <span className={`mt-1 font-mono text-[10px] uppercase tracking-wider ${tagColor}`}>

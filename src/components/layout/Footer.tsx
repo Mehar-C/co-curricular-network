@@ -13,13 +13,13 @@ export function Footer({ onNavigate }: FooterProps) {
   }
 
   return (
-    <footer className="bg-[#141618] text-[#EDEAE4]">
+    <footer className="bg-[#0B2545] text-[#EEF3F8]">
       <div className="h-0.5 w-full bg-coral" />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           <div>
             <Logo variant="light" tagline />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#EDEAE4]/70 font-normal">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#EEF3F8]/70 font-normal">
               By students, for students. CCN helps high schoolers discover and sign up for competitions, MUNs, internships, and programmes in the fields they care about.
             </p>
           </div>
@@ -32,7 +32,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => handleNav(link.page)}
-                    className="text-left text-sm text-[#EDEAE4]/70 transition-colors hover:text-white"
+                    className="text-left text-sm text-[#EEF3F8]/70 transition-colors hover:text-white"
                   >
                     {link.label}
                   </button>
@@ -44,13 +44,13 @@ export function Footer({ onNavigate }: FooterProps) {
           <div>
             <p className="text-xs font-mono font-semibold uppercase tracking-wider text-coral">Connect</p>
             <ConnectLinks variant="light" className="mt-4" />
-            <p className="mt-4 text-xs font-mono text-[#EDEAE4]/60">
+            <p className="mt-4 text-xs font-mono text-[#EEF3F8]/60">
               Founded Jan 2026 · Gurugram, India
             </p>
           </div>
         </div>
 
-        <div className="mt-12 border-t border-[#272A2F] pt-8 text-center text-xs font-mono text-[#EDEAE4]/40">
+        <div className="mt-12 border-t border-[#1D4268] pt-8 text-center text-xs font-mono text-[#EEF3F8]/40">
           © {new Date().getFullYear()} {siteConfig.name}. A student-led initiative.
         </div>
       </div>
