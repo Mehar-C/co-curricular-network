@@ -4,10 +4,13 @@ export const siteConfig = {
   tagline: 'Your future, unlocked.',
   email: 'cocurricular.net@gmail.com',
   calendly: {
-    url: 'https://calendly.com/cocurricular-net/30min',
+    url: 'https://tally.so/r/Kp6pRk',
     label: 'Book a session',
   },
   applyFormUrl: 'https://forms.gle/ccn-team-application', // Application form
+  applyScriptUrl:
+    import.meta.env.VITE_APPLY_SCRIPT_URL ||
+    'https://script.google.com/macros/s/AKfycbzP2-4elNLyIItuKjZNNVjaI96JmOHXRjh7_2Jb7dWRjJOnlqwz-B8dQviRqzAwZV-7/exec',
   social: {
     instagram: {
       handle: '@cocurricular_net',
@@ -153,7 +156,7 @@ export const sampleOpportunities: Opportunity[] = [
 // Stats Section data
 export const statsData = [
   {
-    value: 500,
+    value: 600,
     suffix: '+',
     label: 'students impacted',
     cycles: [
@@ -163,7 +166,7 @@ export const statsData = [
     ],
   },
   {
-    value: 150,
+    value: 1000,
     suffix: '+',
     label: 'opportunities listed',
     cycles: [

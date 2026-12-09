@@ -1,6 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { CheckCircle2, Clock, FileText, Target, Calendar } from 'lucide-react'
 
 const steps = [
   {
@@ -82,80 +81,6 @@ export function HowItWorksSection() {
             </motion.div>
           ))}
         </div>
-
-        {/* Step 3: Mock of the written plan sliding in */}
-        <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.98 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="mt-14 rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8"
-        >
-          <div className="flex flex-col justify-between gap-4 border-b border-line pb-4 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-cream text-ink">
-                <FileText className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-muted">
-                  Official Session Output
-                </p>
-                <h4 className="font-heading text-base font-bold text-ink sm:text-lg">
-                  Personalized Roadmap Summary — Sample Report
-                </h4>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="rounded-md border border-line bg-cream px-3 py-1 font-mono text-xs font-semibold text-ink">
-                Delivered post-session
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-6 md:grid-cols-3">
-            {/* Box 1: Opportunities Picked */}
-            <div className="rounded-2xl border border-line bg-cream p-4">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-ink">
-                <Target className="h-4 w-4 text-coral" />
-                Opportunities Picked
-              </div>
-              <ul className="mt-3 space-y-2 text-xs text-body">
-                <li className="flex items-start gap-1.5 font-medium text-ink">
-                  <CheckCircle2 className="h-3.5 w-3.5 mt-0.5 text-coral flex-shrink-0" />
-                  <span>Conrad Challenge (STEM Innovation)</span>
-                </li>
-                <li className="flex items-start gap-1.5 font-medium text-ink">
-                  <CheckCircle2 className="h-3.5 w-3.5 mt-0.5 text-coral flex-shrink-0" />
-                  <span>MOSMUN 2026 (Economic & Social Council)</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Box 2: Next Steps */}
-            <div className="rounded-2xl border border-line bg-cream p-4">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-ink">
-                <Clock className="h-4 w-4 text-coral" />
-                Next Steps & Deadlines
-              </div>
-              <ul className="mt-3 space-y-2 text-xs text-body font-mono">
-                <li>• Nov 15: Abstract draft submission</li>
-                <li>• Nov 28: Delegate position paper due</li>
-                <li>• Dec 05: Follow-up check-in call with CCN mentor</li>
-              </ul>
-            </div>
-
-            {/* Box 3: Long-term Goals */}
-            <div className="rounded-2xl border border-line bg-cream p-4">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-ink">
-                <Calendar className="h-4 w-4 text-coral" />
-                Long-Term Goals
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-body">
-                Build verifiable competition credentials in Q1 & Q2 to anchor the student&apos;s senior profile in economics and policy research.
-              </p>
-            </div>
-          </div>
-        </motion.div>
 
       </div>
     </section>

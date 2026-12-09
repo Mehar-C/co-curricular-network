@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, CheckCircle, Send } from 'lucide-react'
-import { teamsData } from '../../data/content'
+import { siteConfig, teamsData } from '../../data/content'
 
 interface ApplyModalProps {
   isOpen: boolean
@@ -12,11 +12,15 @@ interface ApplyModalProps {
 export function ApplyModal({ isOpen, onClose, initialTeam }: ApplyModalProps) {
   const [selectedTeam, setSelectedTeam] = useState(initialTeam || 'Research')
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     grade: '10',
     school: '',
+    experience: '',
+    proofUrl: '',
     whyJoin: '',
   })
 
@@ -32,15 +36,64 @@ export function ApplyModal({ isOpen, onClose, initialTeam }: ApplyModalProps) {
     } else {
       document.body.style.overflow = ''
       setSubmitted(false)
+      setErrorMsg('')
     }
     return () => {
       document.body.style.overflow = ''
     }
   }, [isOpen])
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
+    setSubmitting(true)
+    setErrorMsg('')
+
+    const matchedTeam = teamsData.find((t) => t.name === selectedTeam) || teamsData[0]
+    const tabName = `${matchedTeam.id}-web`
+
+    const experienceCombined = [
+      formData.experience.trim(),
+      formData.proofUrl.trim() ? `Proof: ${formData.proofUrl.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n')
+
+    const payload = {
+      sheetName: tabName,
+      fullName: formData.name.trim(),
+      email: formData.email.trim(),
+      grade: `Grade ${formData.grade}`,
+      school: formData.school.trim(),
+      experience: experienceCombined || 'None provided',
+      whyJoin: formData.whyJoin.trim(),
+    }
+
+    try {
+      if (siteConfig.applyScriptUrl) {
+        await fetch(siteConfig.applyScriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+          },
+          body: JSON.stringify(payload),
+        })
+      }
+      setSubmitted(true)
+      setFormData({
+        name: '',
+        email: '',
+        grade: '10',
+        school: '',
+        experience: '',
+        proofUrl: '',
+        whyJoin: '',
+      })
+    } catch {
+      setErrorMsg('Something went wrong submitting your application. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -181,6 +234,35 @@ export function ApplyModal({ isOpen, onClose, initialTeam }: ApplyModalProps) {
                     </div>
                   </div>
 
+                  <div className="space-y-3">
+                    <div>
+                      <label className="block font-mono text-xs font-semibold text-ink">
+                        EXPERIENCE IN THIS FIELD{' '}
+                        <span className="font-normal text-muted">(OPTIONAL · PROOF MAY BE REQUIRED)</span>
+                      </label>
+                      <textarea
+                        rows={2}
+                        placeholder="Any relevant projects, clubs, or prior work..."
+                        value={formData.experience}
+                        onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
+                        className="mt-1.5 w-full rounded-xl border border-line bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal resize-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-mono text-xs font-semibold text-ink">
+                        PROOF / PORTFOLIO LINK{' '}
+                        <span className="font-normal text-muted">(OPTIONAL)</span>
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://drive.google.com/... or portfolio link"
+                        value={formData.proofUrl}
+                        onChange={(e) => setFormData({ ...formData, proofUrl: e.target.value })}
+                        className="mt-1.5 w-full rounded-xl border border-line bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal"
+                      />
+                    </div>
+                  </div>
+
                   <div>
                     <label className="block font-mono text-xs font-semibold text-ink">
                       WHY THIS TEAM? (2-3 sentences)
@@ -195,13 +277,18 @@ export function ApplyModal({ isOpen, onClose, initialTeam }: ApplyModalProps) {
                     />
                   </div>
 
+                  {errorMsg && (
+                    <p className="text-xs font-medium text-coral">{errorMsg}</p>
+                  )}
+
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="group flex w-full items-center justify-center gap-2 rounded-xl bg-coral py-3.5 font-heading text-sm font-bold text-white shadow-soft transition-all hover:bg-coral-light hover:shadow-card"
+                      disabled={submitting}
+                      className="group flex w-full items-center justify-center gap-2 rounded-xl bg-coral py-3.5 font-heading text-sm font-bold text-white shadow-soft transition-all hover:bg-coral-light hover:shadow-card disabled:opacity-60"
                     >
                       <Send className="h-4 w-4" />
-                      <span>Submit Application</span>
+                      <span>{submitting ? 'Submitting...' : 'Submit Application'}</span>
                     </button>
                   </div>
                 </form>

@@ -1,8 +1,33 @@
+import { motion } from 'framer-motion'
+
 type LogoProps = {
   className?: string
   showWordmark?: boolean
   variant?: 'dark' | 'light'
   tagline?: boolean
+}
+
+function AnimatedLogoMark({ className = '' }: { className?: string }) {
+  return (
+    <motion.img
+      src="/ccn-logo.png"
+      alt="Co-Curricular Network logo"
+      className={`object-contain ${className}`}
+      width={40}
+      height={44}
+      animate={{
+        y: [0, -5, 0],
+        rotate: [0, 4, 0, -3, 0],
+        scale: [1, 1.05, 1],
+      }}
+      transition={{
+        duration: 3.2,
+        repeat: Infinity,
+        ease: 'easeInOut',
+      }}
+      whileHover={{ scale: 1.14, rotate: 6 }}
+    />
+  )
 }
 
 export function Logo({
@@ -16,13 +41,7 @@ export function Logo({
 
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <img
-        src="/logo.png"
-        alt="Co-Curricular Network logo"
-        className="h-10 w-auto shrink-0 object-contain"
-        width={40}
-        height={40}
-      />
+      <AnimatedLogoMark className="h-10 w-auto shrink-0" />
       {showWordmark && (
         <span className="flex flex-col leading-none">
           <span className={`font-heading text-lg font-bold tracking-tight ${wordColor}`}>
@@ -40,13 +59,5 @@ export function Logo({
 }
 
 export function LogoMark({ className = '' }: { className?: string }) {
-  return (
-    <img
-      src="/logo.png"
-      alt="Co-Curricular Network logo"
-      className={`object-contain ${className}`}
-      width={40}
-      height={40}
-    />
-  )
+  return <AnimatedLogoMark className={className} />
 }

@@ -62,8 +62,9 @@ export function DiscoverGrowUnderstand() {
                           initial={{ opacity: 0, scale: 0.96 }}
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.96 }}
+                          whileHover={{ scale: 1.03, y: -4 }}
                           transition={{ duration: 0.2 }}
-                          className="flex items-center justify-between rounded-xl border border-line bg-surface p-3"
+                          className="flex cursor-default items-center justify-between rounded-xl border border-line bg-surface p-3 shadow-soft transition-colors hover:border-coral/60 hover:shadow-card"
                         >
                           <div className="min-w-0 pr-2">
                             <p className="truncate text-xs font-semibold text-ink sm:text-sm">

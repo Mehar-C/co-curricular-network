@@ -43,10 +43,10 @@ export function JoinHeroPicker({ selectedTeamId, onSelectTeam }: JoinHeroPickerP
                 key={team.id}
                 type="button"
                 onClick={() => handlePick(team)}
-                className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-200 ${
+                className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-300 ${
                   isSelected
-                    ? 'border-coral bg-surface shadow-card ring-1 ring-coral -translate-y-0.5'
-                    : 'border-line bg-surface hover:border-muted hover:-translate-y-0.5 shadow-soft'
+                    ? 'border-coral bg-surface shadow-card ring-1 ring-coral -translate-y-2'
+                    : 'border-line bg-surface shadow-soft hover:border-muted hover:-translate-y-2 hover:shadow-card'
                 }`}
               >
                 <div>

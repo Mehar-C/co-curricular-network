@@ -1,13 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" fill="none">
   <defs>
-    <linearGradient id="cn-logo" x1="6" y1="8" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0B2545"/>
-      <stop offset="0.5" stop-color="#24C8B8"/>
-      <stop offset="1" stop-color="#F25F73"/>
-    </linearGradient>
+    <!-- Body + raised arm silhouette -->
+    <clipPath id="ccn-body">
+      <path d="M96 106 C65 100 32 122 30 156 C28 190 58 214 96 212 C112 211 128 205 140 194 C120 202 95 202 76 190 C54 176 52 146 68 128 C76 118 88 112 96 106 Z M100 105 C88 125 84 152 94 176 C100 190 116 202 138 206 C116 196 104 178 103 156 C102 138 108 124 114 114 L142 178 L142 122 C142 86 154 58 172 34 C150 54 128 76 112 100 L98 126 L100 105 Z" />
+    </clipPath>
+    <!-- Head circle -->
+    <clipPath id="ccn-head">
+      <circle cx="86" cy="84" r="16" />
+    </clipPath>
+    <!-- Graduation cap -->
+    <clipPath id="ccn-cap">
+      <path d="M44 76 L86 48 L116 52 L74 82 Z" />
+    </clipPath>
+    <!-- Star -->
+    <clipPath id="ccn-star">
+      <path d="M172 6 L177 20 L192 20 L180 29 L185 43 L172 34 L159 43 L164 29 L152 20 L167 20 Z" />
+    </clipPath>
   </defs>
-  <rect width="48" height="48" rx="13" fill="#0B2545"/>
-  <path d="M34 15.5c-7-3.2-15 0.6-16.7 8-1.5 6.2 2 12.2 8.2 13.6-3.4-3.2-4.2-8-1.6-11.9 2.7-4.1 8.1-5.5 12.5-3.3L34 15.5z" fill="url(#cn-logo)"/>
-  <circle cx="19" cy="30" r="2.4" fill="#4FD8CA"/>
-  <path d="M35 12.2l1 2.6 2.8 0.3-2.1 1.9 0.6 2.7-2.3-1.4-2.3 1.4 0.6-2.7-2.1-1.9 2.8-0.3z" fill="#F6B93B"/>
+
+  <!-- Star -->
+  <g clip-path="url(#ccn-star)">
+    <rect x="150" y="4" width="44" height="42" fill="#0B2545" />
+    <polygon points="172,6 180,29 192,20 185,43 172,34" fill="#F29D29" />
+    <polygon points="172,6 177,20 184,20" fill="#0B7A75" />
+  </g>
+
+  <!-- Graduation Cap Tassel -->
+  <path d="M52 72 L52 88" stroke="#0B2545" stroke-width="3" stroke-linecap="round" />
+  <rect x="48" y="87" width="8" height="10" rx="1.5" fill="#0B2545" />
+
+  <!-- Graduation Cap -->
+  <g clip-path="url(#ccn-cap)">
+    <rect x="42" y="46" width="76" height="40" fill="#0B2545" />
+    <polygon points="86,48 116,52 96,67 74,64" fill="#F29D29" />
+  </g>
+
+  <!-- Head -->
+  <g clip-path="url(#ccn-head)">
+    <rect x="68" y="66" width="36" height="36" fill="#0B2545" />
+    <path d="M70 72 Q86 76 102 68 L102 64 L70 64 Z" fill="#F29D29" />
+    <path d="M68 74 Q78 84 74 100 L66 100 Z" fill="#0B7A75" />
+  </g>
+
+  <!-- Body & Reaching Arm -->
+  <g clip-path="url(#ccn-body)">
+    <rect x="26" y="30" width="150" height="188" fill="#0B2545" />
+    <!-- Left outer swoop color blocks -->
+    <polygon points="56,104 88,104 82,130 50,126" fill="#F29D29" />
+    <polygon points="28,124 68,124 62,154 28,150" fill="#0B7A75" />
+    <polygon points="28,158 64,154 66,188 38,196" fill="#D9535F" />
+    <!-- Bottom swoop teal -->
+    <path d="M84 190 Q114 198 144 192 L144 214 L84 214 Z" fill="#0B7A75" />
+    <!-- Inner loop color blocks -->
+    <polygon points="84,126 106,126 106,148 82,148" fill="#F29D29" />
+    <polygon points="82,148 110,148 112,172 84,172" fill="#D9535F" />
+    <polygon points="88,172 122,172 128,194 96,194" fill="#0B7A75" />
+    <!-- Right arm/torso color blocks -->
+    <polygon points="104,116 144,116 144,142 104,138" fill="#0B7A75" />
+    <polygon points="122,68 156,64 146,112 118,108" fill="#0B7A75" />
+  </g>
 </svg>
