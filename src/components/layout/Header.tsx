@@ -13,6 +13,7 @@ interface HeaderProps {
 export function Header({ currentPage, onNavigate }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [hoveredPage, setHoveredPage] = useState<PageId | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 15)
@@ -30,13 +31,28 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
   const handleLinkClick = (page: PageId) => {
     onNavigate(page)
     setMobileOpen(false)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
+
+  const handleMagneticMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType !== 'mouse') return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.14
+    e.currentTarget.style.transform = `translate3d(${dx}px, ${dy}px, 0)`
+  }
+
+  const handleMagneticLeave = (e: React.PointerEvent<HTMLButtonElement>) => {
+    e.currentTarget.style.transform = ''
+  }
+
+  const activePillPage = hoveredPage ?? currentPage
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-cream/90 shadow-soft backdrop-blur-md border-b border-line/50' : 'bg-transparent'
+        scrolled
+          ? 'border-b border-line/50 bg-cream/90 shadow-soft backdrop-blur-md'
+          : 'bg-transparent'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
@@ -49,21 +65,43 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           <Logo />
         </button>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <nav
+          className="hidden items-center gap-1 rounded-2xl border border-line/60 bg-cream/60 p-1 backdrop-blur-md lg:flex"
+          aria-label="Main navigation"
+          onMouseLeave={() => setHoveredPage(null)}
+        >
           {navLinks.map((link) => {
             const isActive = currentPage === link.page
+            const hasPill = activePillPage === link.page
             return (
               <button
                 key={link.page}
                 type="button"
                 onClick={() => handleLinkClick(link.page)}
-                className={`rounded-xl px-4 py-2 font-heading text-sm font-semibold transition-all ${
-                  isActive
-                    ? 'bg-surface text-ink shadow-soft border border-line'
-                    : 'text-ink/70 hover:bg-surface/50 hover:text-ink'
+                onMouseEnter={() => setHoveredPage(link.page)}
+                onPointerMove={handleMagneticMove}
+                onPointerLeave={handleMagneticLeave}
+                className={`relative rounded-xl px-4 py-2 font-heading text-sm font-semibold transition-[color,transform] duration-150 ease-out ${
+                  isActive ? 'text-ink' : 'text-ink/70 hover:text-ink'
                 }`}
               >
-                {link.label}
+                {hasPill && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{
+                      type: 'spring',
+                      stiffness: 420,
+                      damping: 32,
+                      mass: 0.85,
+                    }}
+                    className={`absolute inset-0 -z-10 rounded-xl border shadow-soft ${
+                      isActive
+                        ? 'border-line bg-surface'
+                        : 'border-line/60 bg-surface/70'
+                    }`}
+                  />
+                )}
+                <span className="relative z-10">{link.label}</span>
               </button>
             )
           })}
@@ -93,7 +131,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="border-b border-line bg-cream lg:hidden"
+            className="overflow-hidden border-b border-line bg-cream lg:hidden"
           >
             <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Mobile navigation">
               {navLinks.map((link) => {
@@ -103,13 +141,22 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                     key={link.page}
                     type="button"
                     onClick={() => handleLinkClick(link.page)}
-                    className={`rounded-xl px-4 py-3 text-left font-heading text-base font-semibold ${
-                      isActive
-                        ? 'bg-surface text-ink shadow-soft'
-                        : 'text-ink/80 hover:bg-surface/60'
+                    className={`relative rounded-xl px-4 py-3 text-left font-heading text-base font-semibold transition-colors ${
+                      isActive ? 'text-ink' : 'text-ink/80'
                     }`}
                   >
-                    {link.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-mobile-pill"
+                        transition={{
+                          type: 'spring',
+                          stiffness: 400,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 -z-10 rounded-xl border border-line bg-surface shadow-soft"
+                      />
+                    )}
+                    <span className="relative z-10">{link.label}</span>
                   </button>
                 )
               })}

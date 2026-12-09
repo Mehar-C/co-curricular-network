@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, ChevronDown, Lock, Sparkles } from 'lucide-react'
 import { sampleOpportunities } from '../../data/content'
+import { AmbientParticles } from '../canvas/AmbientParticles'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -18,6 +19,7 @@ export function KeyholeHero({ onNavigateAbout }: KeyholeHeroProps) {
   const databasePortalRef = useRef<HTMLDivElement>(null)
   const aboutLandRef = useRef<HTMLDivElement>(null)
   const scrollPromptRef = useRef<HTMLDivElement>(null)
+  const scrollProgressRef = useRef(0)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
 
   useEffect(() => {
@@ -50,6 +52,9 @@ export function KeyholeHero({ onNavigateAbout }: KeyholeHeroProps) {
           end: 'bottom bottom',
           scrub: 0.35, // Fast responsive scrub with zero sluggish trailing lag
           invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            scrollProgressRef.current = self.progress
+          },
         },
       })
 
@@ -223,7 +228,8 @@ export function KeyholeHero({ onNavigateAbout }: KeyholeHeroProps) {
   return (
     <section ref={containerRef} className="relative min-h-[220vh] bg-cream">
       <div className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8">
-        
+        <AmbientParticles scrollProgressRef={scrollProgressRef} />
+
         {/* --- COLOR POP PORTAL IRIS (Blooms outward from the keyhole center on scroll) --- */}
         <div
           ref={colorPopRef}

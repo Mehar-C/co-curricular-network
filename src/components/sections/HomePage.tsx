@@ -3,6 +3,7 @@ import { ProblemSection } from './ProblemSection'
 import { HowItWorksSection } from './HowItWorksSection'
 import { StatsSection } from './StatsSection'
 import { StudentVoicesSection } from './StudentVoicesSection'
+import { BookingFinaleSection } from './BookingFinaleSection'
 
 interface HomePageProps {
   onNavigateAbout: () => void
@@ -16,7 +17,7 @@ export function HomePage({ onNavigateAbout }: HomePageProps) {
       <HowItWorksSection />
       <StatsSection />
       <StudentVoicesSection />
+      <BookingFinaleSection />
     </div>
   )
 }
-
