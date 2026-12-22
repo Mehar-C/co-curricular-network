@@ -371,3 +371,68 @@ export const howToApplySteps = [
     text: 'You get onboarded directly into ClickUp, get introduced to the squad, and start contributing.',
   },
 ]
+
+export interface SchoolItem {
+  name: string
+  location: string
+  logo?: string
+  darkTile?: boolean
+}
+
+export const schoolsReached: SchoolItem[] = [
+  {
+    name: 'G.D. Goenka Public School (GDGPS)',
+    location: 'Sector 48, Gurgaon',
+    logo: '/schools/gd-goenka-public-school.png',
+  },
+  {
+    name: 'Delhi Public School, Sector 45',
+    location: 'Gurgaon',
+    logo: '/schools/dps-sector-45.png',
+  },
+  {
+    name: 'Euro International School, Sector 48',
+    location: 'Gurgaon',
+    logo: '/schools/euro-international.png',
+  },
+  {
+    name: 'The Shri Ram School, Aravali',
+    location: 'DLF Phase IV, Gurgaon',
+    logo: '/schools/shri-ram-aravali.png',
+  },
+  {
+    name: 'G.D. Goenka World School',
+    location: 'Sohna, Gurgaon',
+    logo: '/schools/gd-goenka-world-school.png',
+  },
+  {
+    name: 'Heritage Xperiential Learning School',
+    location: 'Gurgaon',
+    logo: '/schools/heritage-xperiential.png',
+  },
+  {
+    name: 'Ebenezer International School',
+    location: 'Electronic City, Bangalore',
+    logo: '/schools/ebenezer-international.png',
+  },
+  {
+    name: 'Shikshantar School',
+    location: 'South City I, Gurgaon',
+    logo: '/schools/shikshantar-school.png',
+  },
+  {
+    name: 'Scottish High International School',
+    location: 'Sushant Lok II, Gurgaon',
+    logo: '/schools/scottish-high.png',
+    darkTile: true,
+  },
+  {
+    name: 'Delhi Public School, Vasant Kunj',
+    location: 'New Delhi',
+    logo: '/schools/dps-vasant-kunj.png',
+  },
+  {
+    name: 'New Horizon International School',
+    location: 'Bangalore',
+  },
+]

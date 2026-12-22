@@ -1,5 +1,6 @@
 import { KeyholeHero } from './KeyholeHero'
 import { ProblemSection } from './ProblemSection'
+import { SchoolsBelt } from './SchoolsBelt'
 import { HowItWorksSection } from './HowItWorksSection'
 import { StatsSection } from './StatsSection'
 import { StudentVoicesSection } from './StudentVoicesSection'
@@ -14,6 +15,7 @@ export function HomePage({ onNavigateAbout }: HomePageProps) {
     <div className="min-h-screen">
       <KeyholeHero onNavigateAbout={onNavigateAbout} />
       <ProblemSection />
+      <SchoolsBelt />
       <HowItWorksSection />
       <StatsSection />
       <StudentVoicesSection />

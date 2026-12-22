@@ -17,7 +17,7 @@ function TextLoop({ items }: { items: string[] }) {
   }, [items.length])
 
   return (
-    <div className="relative h-6 overflow-hidden">
+    <div className="relative min-h-12 overflow-hidden sm:min-h-14">
       <AnimatePresence mode="wait">
         <motion.p
           key={index}
@@ -25,7 +25,7 @@ function TextLoop({ items }: { items: string[] }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.35, ease: 'easeInOut' }}
-          className="font-mono text-xs text-muted sm:text-sm"
+          className="font-mono text-xs leading-snug text-muted sm:text-sm sm:leading-relaxed"
         >
           {items[index]}
         </motion.p>
