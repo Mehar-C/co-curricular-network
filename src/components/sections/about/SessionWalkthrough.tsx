@@ -153,7 +153,7 @@ export function SessionWalkthrough() {
                       <span className="w-20 shrink-0 font-mono text-[9px] font-semibold uppercase tracking-wider text-slate-400">
                         STUDENT
                       </span>
-                      <span className="font-semibold text-slate-900">Ira Dwivedi</span>
+                      <span className="font-semibold text-slate-900">Name Redacted</span>
                     </div>
                     <div className="flex gap-3 border-b border-slate-200 py-2 sm:pl-3">
                       <span className="w-20 shrink-0 font-mono text-[9px] font-semibold uppercase tracking-wider text-slate-400">
